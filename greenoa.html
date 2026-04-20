@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Greenoa – Clean. Earn. Impact.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="greenoa.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ SCREENS ═══ -->
+  <div id="screens">
+
+    <!-- HOME -->
+    <section class="screen active" id="s-home">
+      <div class="inner">
+        <header class="hdr">
+          <span class="logo">🌿 Greenoa</span>
+          <button class="ibtn" onclick="toast('You have 2 new activity alerts!','i')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="ndot"></span>
+          </button>
+        </header>
+
+        <p class="greet-sub">Hello 👋</p>
+        <h1 class="greet-name">Walter</h1>
+
+        <!-- Level Card -->
+        <div class="lcard">
+          <div class="lcard-bg"></div>
+          <div class="lcard-body">
+            <div class="lcard-left">
+              <div class="lbadge">
+                <span class="licn">🥈</span>
+                <div>
+                  <p class="llabel">Current Level</p>
+                  <h2 class="ltitle">Level 2 Green Guardian</h2>
+                </div>
+              </div>
+              <div class="lpbar"><div class="lpfill" id="lpf" style="width:0%"></div></div>
+              <div class="lpmeta"><span>420 pts</span><span>Level 3 at 620 pts</span></div>
+            </div>
+            <div class="lcirc">
+              <span class="cnum" id="hpts">420</span>
+              <span class="clbl">pts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Stats -->
+        <div class="sh"><h3 class="st">Your Impact</h3><span class="sl">This Month</span></div>
+        <div class="srow">
+          <div class="scard"><span class="sicn">♻️</span><div><span class="sval">12.4</span><span class="sunit"> kg</span></div><p class="slbl">Waste Cleaned</p></div>
+          <div class="scard"><span class="sicn">👥</span><div><span class="sval">38</span></div><p class="slbl">Active Nearby</p></div>
+          <div class="scard"><span class="sicn">🏅</span><div><span class="sval">7</span></div><p class="slbl">Cleanups Done</p></div>
+        </div>
+
+        <!-- Activity -->
+        <div class="sh" style="margin-top:4px"><h3 class="st">Recent Activity</h3></div>
+        <div class="alist">
+          <div class="aitem"><div class="adot g"></div><div class="acontent"><p class="atitle">Submitted 2.1 kg plastic waste</p><p class="atime">Today, 9:15 AM · Smart Hub Baga</p></div><span class="apts">+45 pts</span></div>
+          <div class="aitem"><div class="adot b"></div><div class="acontent"><p class="atitle">Redeemed Beach Tour Discount</p><p class="atime">Yesterday · Rewards</p></div><span class="apts neg">−200 pts</span></div>
+          <div class="aitem"><div class="adot g"></div><div class="acontent"><p class="atitle">Submitted 3.4 kg mixed waste</p><p class="atime">Apr 16 · EcoDrop Calangute</p></div><span class="apts">+70 pts</span></div>
+        </div>
+
+        <button class="btn-primary" onclick="goTo('upload')"><span>Clean, Submit &amp; Earn</span><span style="font-size:1.1rem">⚡</span></button>
+      </div>
+    </section>
+
+    <!-- UPLOAD -->
+    <section class="screen" id="s-upload">
+      <div class="inner">
+        <header class="hdr"><span class="logo">🌿 Greenoa</span><span class="htag">Submit Waste</span></header>
+        <h2 class="ptitle">Upload Proof</h2>
+        <p class="psub">Take a photo of the waste you've collected to earn eco-points.</p>
+
+        <input type="file" id="finput" accept="image/*" capture="environment" style="display:none!important;position:absolute;pointer-events:none;opacity:0;width:0;height:0;">
+        <div class="uzone" id="uzone">
+          <div class="upholder" id="upholder">
+            <div class="uicnw"><span class="uicn">📸</span></div>
+            <p class="uttl">Tap to upload or take photo</p>
+            <p class="uhint">JPG, PNG · Max 10MB</p>
+            <p class="umobile-hint"><span>📱</span> Tap to open camera on mobile</p>
+          </div>
+          <div class="drag-overlay" id="dragOverlay">
+            <span class="drag-big-icon">📥</span>
+            <p class="drag-text">Drop image here</p>
+            <p class="drag-sub">Release to upload</p>
+          </div>
+          <img id="uprev" class="uprev hidden" alt="Preview"/>
+          <button class="rmbtn hidden" id="rmbtn">✕ Remove</button>
+        </div>
+        <div class="usize-row hidden" id="usizeRow">
+          <span class="usize-label">📎 File size:</span>
+          <span class="usize-val" id="usizeVal">—</span>
+        </div>
+
+        <div class="sh"><h3 class="st">Waste Type</h3></div>
+        <div class="wchips">
+          <button class="wchip on" data-t="plastic">🧴 Plastic</button>
+          <button class="wchip" data-t="glass">🫙 Glass</button>
+          <button class="wchip" data-t="metal">🥫 Metal</button>
+          <button class="wchip" data-t="organic">🌿 Organic</button>
+          <button class="wchip" data-t="ewaste">💡 E-Waste</button>
+          <button class="wchip" data-t="mixed">🗑️ Mixed</button>
+        </div>
+
+        <div class="sh" style="margin-top:14px"><h3 class="st">Estimated Weight</h3></div>
+        <div class="wslide-wrap">
+          <input type="range" id="wslide" class="wslide" min="0.5" max="20" step="0.5" value="2">
+          <div class="wdisp"><span id="wval">2.0</span><em> kg</em></div>
+        </div>
+
+        <div class="loccard">
+          <span class="locicn">📍</span>
+          <div class="locinfo">
+            <p class="loctitle">Current Location Detected</p>
+            <p class="locaddr">Baga Beach Road, North Goa, 403516</p>
+          </div>
+          <div class="locck">✓</div>
+        </div>
+
+        <button class="btn-primary" id="findcentres">
+          <span>Find Nearby Centres</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- CENTRES -->
+    <section class="screen" id="s-centres">
+      <div class="inner">
+        <header class="hdr"><span class="logo">🌿 Greenoa</span><span class="htag">2.3 km range</span></header>
+        <h2 class="ptitle">Nearby Centres</h2>
+        <p class="psub">Select a centre and drop off your waste to earn points.</p>
+
+        <!-- Inline overview map -->
+        <div id="centres-map-wrap">
+          <div id="centres-map-header">
+            <span class="centres-map-title">🗺️ Recycling Centres Near You</span>
+            <span class="map-live-badge"><span class="map-live-dot"></span> Live</span>
+          </div>
+          <div id="centres-map-container">
+            <div id="centres-map-loader">
+              <div id="centres-map-ring"></div>
+              <p id="centres-map-loader-text">Locating centres…</p>
+            </div>
+            <div id="centres-leaflet-map"></div>
+          </div>
+        </div>
+
+        <div class="fchips">
+          <button class="fchip on">All</button>
+          <button class="fchip">Available</button>
+          <button class="fchip">Closest</button>
+        </div>
+
+        <div class="clist">
+          <div class="ccard sel" data-id="c1">
+            <div class="ctop">
+              <div><p class="cname">Smart Recycling Hub – Baga</p><div class="cmeta"><span class="cdist">📍 1.2 km</span><span class="ctime">🚶 5 min walk</span></div></div>
+              <span class="sbadge av">Available</span>
+            </div>
+            <div class="capwrap"><div class="caplbl"><span>Bin Capacity</span><span>42%</span></div><div class="capbar"><div class="capfill g" style="width:0%" data-w="42%"></div></div></div>
+            <div class="cfoot"><span class="cpts">+45 pts on drop-off</span><button class="dirbtn" data-name="Smart Recycling Hub – Baga" data-lat="15.5553" data-lng="73.7517" onclick="openDirMap(this)">Get Directions</button></div>
+          </div>
+
+          <div class="ccard" data-id="c2">
+            <div class="ctop">
+              <div><p class="cname">EcoDrop Station – Calangute</p><div class="cmeta"><span class="cdist">📍 1.8 km</span><span class="ctime">🛵 4 min ride</span></div></div>
+              <span class="sbadge af">Almost Full</span>
+            </div>
+            <div class="capwrap"><div class="caplbl"><span>Bin Capacity</span><span>78%</span></div><div class="capbar"><div class="capfill o" style="width:0%" data-w="78%"></div></div></div>
+            <div class="cfoot"><span class="cpts">+35 pts on drop-off</span><button class="dirbtn" data-name="EcoDrop Station – Calangute" data-lat="15.5439" data-lng="73.7553" onclick="openDirMap(this)">Get Directions</button></div>
+          </div>
+
+          <div class="ccard" data-id="c3">
+            <div class="ctop">
+              <div><p class="cname">GreenLoop Centre – Anjuna</p><div class="cmeta"><span class="cdist">📍 2.1 km</span><span class="ctime">🛵 6 min ride</span></div></div>
+              <span class="sbadge av">Available</span>
+            </div>
+            <div class="capwrap"><div class="caplbl"><span>Bin Capacity</span><span>25%</span></div><div class="capbar"><div class="capfill g" style="width:0%" data-w="25%"></div></div></div>
+            <div class="cfoot"><span class="cpts">+50 pts on drop-off</span><button class="dirbtn" data-name="GreenLoop Centre – Anjuna" data-lat="15.5730" data-lng="73.7400" onclick="openDirMap(this)">Get Directions</button></div>
+          </div>
+
+          <div class="ccard" data-id="c4" style="opacity:.7">
+            <div class="ctop">
+              <div><p class="cname">WasteWise Hub – Vagator</p><div class="cmeta"><span class="cdist">📍 3.0 km</span><span class="ctime">🛵 9 min ride</span></div></div>
+              <span class="sbadge fu">Full</span>
+            </div>
+            <div class="capwrap"><div class="caplbl"><span>Bin Capacity</span><span>98%</span></div><div class="capbar"><div class="capfill r" style="width:0%" data-w="98%"></div></div></div>
+            <div class="cfoot"><span class="cpts dis">Currently unavailable</span><button class="dirbtn" disabled>Get Directions</button></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="submitbtn"><span>Mark as Submitted ✓</span></button>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section class="screen" id="s-rewards">
+      <div class="inner">
+        <header class="hdr"><span class="logo">🌿 Greenoa</span><span class="htag">Your Rewards</span></header>
+
+        <div class="rhero">
+          <div class="rhbg"></div>
+          <p class="rhlbl">Total Eco Points</p>
+          <div class="rhpts"><span class="rpnum" id="rpts">420</span><span class="rpunit">pts</span></div>
+          <p class="rhmsg">🌍 You've kept <strong>12.4 kg</strong> of waste from reaching the ocean</p>
+        </div>
+
+        <div class="sh"><h3 class="st">Available Rewards</h3><span class="sl">View All</span></div>
+        <div class="rlist">
+          <div class="rcard">
+            <div class="rcl"><span class="remoji">🏖️</span></div>
+            <div class="rcb">
+              <div class="rctop"><h4 class="rtitle">10% Off – Goa Beach Tour</h4><span class="etag">Exp: May 31</span></div>
+              <p class="rdesc">Valid on all Goa eco-tours and beach clean-up experiences</p>
+              <div class="rfoot"><span class="rpreq">200 pts</span><button class="rbtn" data-r="Goa Beach Tour" data-p="200">Redeem</button></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcl"><span class="remoji">☕</span></div>
+            <div class="rcb">
+              <div class="rctop"><h4 class="rtitle">Free Organic Coffee</h4><span class="etag">Exp: Jun 15</span></div>
+              <p class="rdesc">One free organic coffee at any GreenCafe partner outlet</p>
+              <div class="rfoot"><span class="rpreq">100 pts</span><button class="rbtn" data-r="Organic Coffee" data-p="100">Redeem</button></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcl"><span class="remoji">🌱</span></div>
+            <div class="rcb">
+              <div class="rctop"><h4 class="rtitle">Plant a Tree – In Your Name</h4><span class="etag">No expiry</span></div>
+              <p class="rdesc">We'll plant a tree and send you a certificate with GPS coordinates</p>
+              <div class="rfoot"><span class="rpreq">150 pts</span><button class="rbtn" data-r="Plant a Tree" data-p="150">Redeem</button></div>
+            </div>
+          </div>
+
+          <div class="rcard">
+            <div class="rcl"><span class="remoji">🛍️</span></div>
+            <div class="rcb">
+              <div class="rctop"><h4 class="rtitle">Eco Store ₹100 Voucher</h4><span class="etag">Exp: Jul 1</span></div>
+              <p class="rdesc">Redeem at any partner eco-store for sustainable products</p>
+              <div class="rfoot"><span class="rpreq">300 pts</span><button class="rbtn lk" data-r="Eco Voucher" data-p="300" disabled>🔒 300 pts needed</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" id="s-profile">
+      <div class="inner">
+
+        <div class="phero">
+          <div class="phbg"></div>
+          <div class="avwrap">
+            <div class="av">W</div>
+            <div class="avlv">L2</div>
+          </div>
+          <h2 class="pname">Walter</h2>
+          <p class="phandle">@walter · North Goa</p>
+          <div class="pbadges">
+            <span class="pbadge">🏖️ Beach Guardian</span>
+            <span class="pbadge">♻️ Eco Starter</span>
+          </div>
+        </div>
+
+        <div class="pptsc">
+          <div class="ppti"><span class="pptn" id="p-pts">420</span><span class="pptl">Eco Points</span></div>
+          <div class="pptd"></div>
+          <div class="ppti"><span class="pptn">7</span><span class="pptl">Cleanups</span></div>
+          <div class="pptd"></div>
+          <div class="ppti"><span class="pptn">3</span><span class="pptl">Redeemed</span></div>
+        </div>
+
+        <div class="sh"><h3 class="st">Lifetime Stats</h3></div>
+        <div class="pstats">
+          <div class="psrow"><span class="psicn">🗑️</span><div class="psinfo"><p class="pslbl">Total Waste Cleaned</p><p class="psval">12.4 kg</p></div><div class="psbw"><div class="psb" style="width:62%"></div></div></div>
+          <div class="psrow"><span class="psicn">🎁</span><div class="psinfo"><p class="pslbl">Rewards Redeemed</p><p class="psval">3 rewards</p></div><div class="psbw"><div class="psb" style="width:30%"></div></div></div>
+          <div class="psrow"><span class="psicn">🌊</span><div class="psinfo"><p class="pslbl">Ocean Waste Prevented</p><p class="psval">12.4 kg</p></div><div class="psbw"><div class="psb" style="width:55%"></div></div></div>
+          <div class="psrow"><span class="psicn">📍</span><div class="psinfo"><p class="pslbl">Centres Visited</p><p class="psval">4 centres</p></div><div class="psbw"><div class="psb" style="width:40%"></div></div></div>
+        </div>
+
+        <div class="sh" style="margin-top:14px"><h3 class="st">Account</h3></div>
+        <div class="slist">
+          <button class="srow2" onclick="toast('🔔 Notification settings coming soon!')"><span class="sicn2">🔔</span><span class="slbl2">Notifications</span><span class="sarr">›</span></button>
+          <button class="srow2" onclick="toast('🔒 Privacy settings coming soon!')"><span class="sicn2">🔒</span><span class="slbl2">Privacy</span><span class="sarr">›</span></button>
+          <button class="srow2" onclick="toast('❓ Help & Support coming soon!')"><span class="sicn2">❓</span><span class="slbl2">Help &amp; Support</span><span class="sarr">›</span></button>
+          <button class="srow2 danger" onclick="toast('👋 Logged out successfully!')"><span class="sicn2">🚪</span><span class="slbl2">Log Out</span><span class="sarr">›</span></button>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- #screens -->
+
+  <!-- ═══ BOTTOM NAV ═══ -->
+  <nav id="bnav">
+    <button class="nitem on" data-s="home">
+      <div class="nicw"><svg class="nic" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <span class="nlbl">Home</span><span class="ndot2"></span>
+    </button>
+    <button class="nitem" data-s="upload">
+      <div class="nicw"><svg class="nic" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></div>
+      <span class="nlbl">Upload</span><span class="ndot2"></span>
+    </button>
+    <button class="nitem" data-s="centres">
+      <div class="nicw"><svg class="nic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <span class="nlbl">Centres</span><span class="ndot2"></span>
+    </button>
+    <button class="nitem" data-s="rewards">
+      <div class="nicw"><svg class="nic" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <span class="nlbl">Rewards</span><span class="ndot2"></span>
+    </button>
+    <button class="nitem" data-s="profile">
+      <div class="nicw"><svg class="nic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <span class="nlbl">Profile</span><span class="ndot2"></span>
+    </button>
+  </nav>
+
+</div><!-- #app -->
+
+<!-- ═══ DIRECTIONS MAP MODAL ═══ -->
+<div id="dir-modal" class="hidden">
+  <div id="dir-backdrop" onclick="closeDirMap()"></div>
+  <div id="dir-sheet">
+    <div id="dir-handle"></div>
+    <div id="dir-header">
+      <div id="dir-title-wrap">
+        <span id="dir-icon">🗺️</span>
+        <div>
+          <p id="dir-centre-name">Centre Name</p>
+          <p id="dir-centre-sub">Directions from your location</p>
+        </div>
+      </div>
+      <button id="dir-close" onclick="closeDirMap()">✕</button>
+    </div>
+    <div id="dir-map-wrap">
+      <div id="dir-loader">
+        <div id="dir-loader-ring"></div>
+        <p id="dir-loader-text">Loading map…</p>
+      </div>
+      <div id="dir-leaflet-map"></div>
+    </div>
+    <div id="dir-legend">
+      <span class="dir-leg"><span class="dir-leg-dot blue"></span> Your Location (Baga)</span>
+      <span class="dir-leg"><span class="dir-leg-dot green"></span> Recycling Centre</span>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="greenoa.js"></script>
+</body>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBzfdvv0ZgFDgPviuXvM2NaCEke8oQvpWI",
+  authDomain: "greenoa-f3040.firebaseapp.com",
+  projectId: "greenoa-f3040",
+  storageBucket: "greenoa-f3040.firebasestorage.app",
+  messagingSenderId: "723945705301",
+  appId: "1:723945705301:web:d8d787cef19aa77f27a9dc"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// make global
+window.db = db;
+window.collection = collection;
+window.addDoc = addDoc;
+
+// ✅ CLOUDINARY FUNCTION (IMPORTANT)
+window.uploadImage = async function(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", "greenoa");
+
+  const res = await fetch("https://api.cloudinary.com/v1_1/dc7qi5mvx/image/upload", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+  return data.secure_url;
+};
+</script>
+
+
+
+
+</html>
